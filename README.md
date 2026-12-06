@@ -45,6 +45,9 @@ The Docker setup runs Cronny and FlareSolverr, which helps with sources that req
 
    # Required only when using WhatsApp notifications
    WHATSAPP_API_KEY=
+
+   # Optional error reporting
+   SENTRY_DSN=
    ```
 
 2. Start the services:
@@ -119,6 +122,8 @@ The server creates its development database at `packages/server/.data/db.sqlite`
 | Job notification phone | For WhatsApp notifications | Configure the recipient phone number in the job's notification settings. |
 | `FLARESOLVERR_URL` | Optional | FlareSolverr endpoint; defaults to `http://localhost:8191`. |
 | `DATABASE_PATH` | Optional | Override the default SQLite database path. |
+| `SENTRY_DSN` | Optional | Server Sentry DSN. Error reporting is off when unset. |
+| `VITE_SENTRY_DSN` | Optional | Client Sentry DSN, read at build time (Docker build arg). |
 
 Never commit `.env` files or credentials.
 

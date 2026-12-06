@@ -2,7 +2,10 @@ version: '3.8'
 
 services:
   cronny:
-    build: .
+    build:
+      context: .
+      args:
+        - VITE_SENTRY_DSN
     ports:
       - "3030:3030"
     volumes:
@@ -23,6 +26,7 @@ services:
       - WHATSAPP_PHONE
       - WHATSAPP_API_KEY
       - BASE_URL
+      - SENTRY_DSN
     depends_on:
       - flaresolverr
     restart: unless-stopped

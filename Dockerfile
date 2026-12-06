@@ -19,6 +19,10 @@ RUN pnpm install --frozen-lockfile
 # Copy source code
 COPY . .
 
+# Client Sentry DSN is baked in at build time (optional)
+ARG VITE_SENTRY_DSN
+ENV VITE_SENTRY_DSN=$VITE_SENTRY_DSN
+
 # Build the application
 RUN pnpm build
 
