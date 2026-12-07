@@ -27,7 +27,7 @@ export async function runPrompt(
   const promptWithConstraints = appendOutputLengthConstraint(systemPrompt, maxOutputLength);
 
   try {
-    return generatePromptText(
+    return await generatePromptText(
       normalizedModel,
       promptWithConstraints,
       prompt,
