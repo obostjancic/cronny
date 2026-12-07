@@ -2,10 +2,10 @@ import { MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import { theme } from "./theme";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { createRouter, RouterProvider } from "@tanstack/react-router";
+import { RouterProvider } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { routeTree } from "./routeTree.gen";
+import { router } from "./router";
 import { initializeAuth, isInitialized, setAuthPassword } from "./utils/auth";
 import { queryClient } from "./utils/queryClient";
 
@@ -15,15 +15,6 @@ import "@mantine/dates/styles.css";
 import "@mantine/notifications/styles.css";
 import "leaflet/dist/leaflet.css";
 import "leaflet-draw/dist/leaflet.draw.css";
-
-const router = createRouter({ routeTree, defaultPreload: "intent" });
-
-// Register the router instance for type safety
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
-  }
-}
 
 function AppContent() {
   const [isLoading, setIsLoading] = useState(true);

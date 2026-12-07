@@ -101,7 +101,7 @@ async function generatePromptText(
   const { text } = await generateText({
     model: disableReasoning ? openrouter(model, noReasoningSettings) : openrouter(model),
     prompt,
-    system: systemPrompt,
+    instructions: systemPrompt,
   });
 
   return ensureOutputLength(text ?? "", maxOutputLength);
